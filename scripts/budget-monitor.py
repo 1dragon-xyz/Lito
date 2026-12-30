@@ -102,13 +102,13 @@ def check_budget_and_alert(budget_data):
     
     # Check thresholds
     if usage_percent >= THRESHOLD_SHUTDOWN:
-        print(f"⚠️  CRITICAL: {usage_percent*100:.1f}% usage - SHUTTING DOWN API")
+        print(f"⚠  CRITICAL: {usage_percent*100:.1f}% usage - SHUTTING DOWN API")
         disable_tts_api()
     
     elif usage_percent >= THRESHOLD_WARNING_2:
-        print(f"⚠️  WARNING: {usage_percent*100:.1f}% usage")
+        print(f"⚠  WARNING: {usage_percent*100:.1f}% usage")
         send_email_alert(
-            f"⚠️  Lito TTS Budget Alert: {usage_percent*100:.1f}% Used",
+            f"⚠  Lito TTS Budget Alert: {usage_percent*100:.1f}% Used",
             f"Your Google Cloud TTS usage has reached {usage_percent*100:.1f}% of the free tier.\n\n"
             f"Current cost: ${cost_amount:.4f}\n"
             f"Budget limit: ${budget_amount:.2f}\n\n"
@@ -117,9 +117,9 @@ def check_budget_and_alert(budget_data):
         )
     
     elif usage_percent >= THRESHOLD_WARNING_1:
-        print(f"ℹ️  INFO: {usage_percent*100:.1f}% usage")
+        print(f"ℹ  INFO: {usage_percent*100:.1f}% usage")
         send_email_alert(
-            f"ℹ️  Lito TTS Budget Alert: {usage_percent*100:.1f}% Used",
+            f"ℹ  Lito TTS Budget Alert: {usage_percent*100:.1f}% Used",
             f"Your Google Cloud TTS usage has reached {usage_percent*100:.1f}% of the free tier.\n\n"
             f"Current cost: ${cost_amount:.4f}\n"
             f"Budget limit: ${budget_amount:.2f}\n\n"
